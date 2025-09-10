@@ -1,0 +1,16 @@
+{
+  "name": "vita-app",
+  "version": "1.0.0",
+  "description": "App de comida saludable con asistente Sisa",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "start": "npx live-server --port=3000"
+  },
+  "keywords": ["salud", "comida", "nutricion", "app"],
+  "author": "Tu nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

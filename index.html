@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vita - Tu Asistente de Comida Saludable</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Glacial+Indifference:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Login/Registro -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <!-- Logo y título -->
+            <div class="logo-section">
+                <div class="logo">🥗</div>
+                <h1>Vita</h1>
+                <p>Tu comida, tu salud, tu ritmo</p>
+            </div>
+
+            <!-- Selección de tipo de usuario -->
+            <div class="user-type-selection">
+                <h2>Continúa como</h2>
+                <div class="user-type-buttons">
+                    <button class="user-type-btn" data-type="normal">
+                        <span class="btn-icon">👤</span>
+                        <span class="btn-text">Nuevo usuario</span>
+                    </button>
+                    <button class="user-type-btn" data-type="affiliate">
+                        <span class="btn-icon">🤝</span>
+                        <span class="btn-text">Aliados Vita</span>
+                    </button>
+                    <button class="user-type-btn" data-type="premium">
+                        <span class="btn-icon">👑</span>
+                        <span class="btn-text">Premium</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulario de login (oculto inicialmente) -->
+            <form class="login-form" id="loginForm" style="display: none;">
+                <div class="login-header">
+                    <h3 id="loginTitle">Iniciar Sesión</h3>
+                    <p id="loginSubtitle">Accede a tu cuenta</p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Ingresar</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+
+            <!-- Formulario de registro (oculto inicialmente) -->
+            <form class="register-form" id="registerForm" style="display: none;">
+                <div class="register-header">
+                    <h3 id="registerTitle">Crear Cuenta</h3>
+                    <p id="registerSubtitle">Únete a la comunidad Vita</p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regUsername">Nombre de Usuario</label>
+                    <input type="text" id="regUsername" placeholder="Ingresa tu nombre" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Ingresa tu email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Crea una contraseña" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regBirthday">Día de Nacimiento</label>
+                    <input type="date" id="regBirthday" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regAddress">Dirección de Entrega</label>
+                    <input type="text" id="regAddress" placeholder="Ingresa tu dirección" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">Aceptas los términos y condiciones</label>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Seguir</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+
+            <!-- Enlaces de navegación -->
+            <div class="login-links">
+                <a href="#" id="showLogin" style="display: none;">¿Ya estás registrado? Inicia sesión aquí</a>
+                <a href="#" id="showRegister" style="display: none;">¿No tienes cuenta? Regístrate aquí</a>
+                <a href="#" id="backToSelection" style="display: none;">← Volver a selección</a>
+            </div>
+
+            <!-- Información de demo -->
+            <div class="demo-info">
+                <p><strong>Demo:</strong> Selecciona el tipo de usuario para continuar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PANTALLAS DE USUARIOS NORMALES ===== -->
+    
+    <!-- Pantalla Principal (Home) - Usuarios Normales -->
+    <div id="homeScreen" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <h2>¡Hola!</h2>
+                        <p>Bienvenido a Vita</p>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">Salir</button>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Botones principales -->
+            <div class="main-buttons">
+                <button class="main-btn" id="sisaBtn">
+                    <div class="btn-icon">🤖</div>
+                    <div class="btn-content">
+                        <h3>Recomendaciones de Sisa</h3>
+                        <p>Tu asistente de IA para comida saludable</p>
+                    </div>
+                </button>
+
+                <button class="main-btn" id="menuBtn">
+                    <div class="btn-icon">🍲</div>
+                    <div class="btn-content">
+                        <h3>Menú del Día</h3>
+                        <p>Platos saludables recomendados</p>
+                    </div>
+                </button>
+
+                <button class="main-btn" id="ordersBtn">
+                    <div class="btn-icon">📦</div>
+                    <div class="btn-content">
+                        <h3>Mis Pedidos</h3>
+                        <p>Historial de tus pedidos</p>
+                    </div>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pantalla de Selección de Condiciones de Salud -->
+    <div id="healthConditionsScreen" class="screen">
+        <div class="health-conditions-container">
+            <div class="health-header">
+                <h1>¿Tienes alguna condición de salud?</h1>
+            </div>
+            
+            <div class="conditions-list">
+                <button class="condition-btn" data-condition="gastritis">
+                    <span class="condition-icon">🫁</span>
+                    <span class="condition-text">Gastritis</span>
+                </button>
+                
+                <button class="condition-btn" data-condition="obesidad">
+                    <span class="condition-icon">⚖️</span>
+                    <span class="condition-text">Obesidad y sobrepeso</span>
+                </button>
+                
+                <button class="condition-btn" data-condition="intestino">
+                    <span class="condition-icon">🔄</span>
+                    <span class="condition-text">Intestino irritable (SII)</span>
+                </button>
+                
+                <button class="condition-btn" data-condition="desnutricion">
+                    <span class="condition-icon">🥄</span>
+                    <span class="condition-text">Desnutrición</span>
+                </button>
+                
+                <button class="condition-btn" data-condition="anemia">
+                    <span class="condition-icon">🩸</span>
+                    <span class="condition-text">Anemia</span>
+                </button>
+                
+                <button class="condition-btn" data-condition="ninguna">
+                    <span class="condition-icon">✅</span>
+                    <span class="condition-text">Ninguna</span>
+                </button>
+            </div>
+            
+            <button class="next-btn" id="nextFromConditions">Next</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Selección de Avatar -->
+    <div id="avatarSelectionScreen" class="screen">
+        <div class="avatar-container">
+            <div class="avatar-header">
+                <h1>Elije tu avatar</h1>
+            </div>
+            
+            <div class="avatars-grid">
+                <button class="avatar-option" data-avatar="mayu">
+                    <div class="avatar-circle">🦋</div>
+                    <span class="avatar-name">Mayu</span>
+                </button>
+                
+                <button class="avatar-option" data-avatar="wira">
+                    <div class="avatar-circle">🐰</div>
+                    <span class="avatar-name">Wira</span>
+                </button>
+                
+                <button class="avatar-option" data-avatar="mullu">
+                    <div class="avatar-circle">🦔</div>
+                    <span class="avatar-name">Mullu</span>
+                </button>
+                
+                <button class="avatar-option" data-avatar="rumi">
+                    <div class="avatar-circle">🦙</div>
+                    <span class="avatar-name">Rumi</span>
+                </button>
+            </div>
+            
+            <button class="next-btn" id="nextFromAvatar">SIGUIENTE</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Chat con Sisa -->
+    <div id="chatScreen" class="screen">
+        <header class="chat-header">
+            <button class="back-btn" id="backFromChat">←</button>
+            <div class="chat-title">
+                <div class="sisa-avatar">🤖</div>
+                <div>
+                    <h2>Sisa</h2>
+                    <p>Tu asistente de nutrición</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mensajes del chat aparecerán aquí -->
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Pregúntale a Sisa sobre comida saludable...">
+                <button id="sendBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Menú del Día -->
+    <div id="menuScreen" class="screen">
+        <header class="chat-header">
+            <button class="back-btn" id="backFromMenu">←</button>
+            <div class="chat-title">
+                <div class="menu-avatar">🍲</div>
+                <div>
+                    <h2>Menú del Día</h2>
+                    <p>Platos saludables recomendados</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="menu-content">
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <div class="menu-image">🥗</div>
+                    <h3>Ensalada Verde</h3>
+                    <p>Lechuga, espinaca, tomate, pepino y aderezo de limón</p>
+                    <div class="menu-info">
+                        <span class="calories">150 cal</span>
+                        <span class="price">$8.99</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">🍲</div>
+                    <h3>Sopa de Verduras</h3>
+                    <p>Zanahoria, apio, cebolla y hierbas frescas</p>
+                    <div class="menu-info">
+                        <span class="calories">120 cal</span>
+                        <span class="price">$6.99</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">🐟</div>
+                    <h3>Salmón a la Plancha</h3>
+                    <p>Salmón fresco con vegetales al vapor</p>
+                    <div class="menu-info">
+                        <span class="calories">280 cal</span>
+                        <span class="price">$15.99</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">🥤</div>
+                    <h3>Smoothie Verde</h3>
+                    <p>Espinaca, plátano, mango y leche de almendras</p>
+                    <div class="menu-info">
+                        <span class="calories">180 cal</span>
+                        <span class="price">$5.99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Mis Pedidos -->
+    <div id="ordersScreen" class="screen">
+        <header class="chat-header">
+            <button class="back-btn" id="backFromOrders">←</button>
+            <div class="chat-title">
+                <div class="orders-avatar">📦</div>
+                <div>
+                    <h2>Mis Pedidos</h2>
+                    <p>Historial de tus pedidos</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="orders-content">
+            <div class="order-cards">
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Pedido #001</h3>
+                        <span class="order-status completed">Completado</span>
+                    </div>
+                    <div class="order-items">
+                        <p>• Ensalada Verde</p>
+                        <p>• Smoothie Verde</p>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-date">Hoy, 12:30 PM</span>
+                        <span class="order-total">$14.98</span>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Pedido #002</h3>
+                        <span class="order-status pending">En preparación</span>
+                    </div>
+                    <div class="order-items">
+                        <p>• Salmón a la Plancha</p>
+                        <p>• Sopa de Verduras</p>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-date">Ayer, 7:15 PM</span>
+                        <span class="order-total">$22.98</span>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Pedido #003</h3>
+                        <span class="order-status completed">Completado</span>
+                    </div>
+                    <div class="order-items">
+                        <p>• Ensalada Verde</p>
+                        <p>• Smoothie Verde</p>
+                        <p>• Sopa de Verduras</p>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-date">Hace 2 días</span>
+                        <span class="order-total">$21.97</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PANTALLAS DE USUARIOS AFILIADOS ===== -->
+    
+    <!-- Pantalla Principal Afiliados -->
+    <div id="affiliateHomeScreen" class="screen">
+        <header class="affiliate-header">
+            <div class="affiliate-logo">
+                <div class="logo-icon">🥗</div>
+                <div class="logo-text">
+                    <h1>BIENVENIDO</h1>
+                    <p>Gracias por sumarte a nuestra misión: alimentar con propósito.</p>
+                </div>
+            </div>
+            <button class="orders-btn">Pedidos</button>
+        </header>
+
+        <main class="affiliate-content">
+            <div class="categories-section">
+                <h2>Categorias</h2>
+                <div class="categories-grid">
+                    <button class="category-btn" data-category="delivery">
+                        <span class="category-icon">🚚</span>
+                        <span class="category-text">En camino</span>
+                    </button>
+                    
+                    <button class="category-btn" data-category="local">
+                        <span class="category-icon">🏪</span>
+                        <span class="category-text">Local</span>
+                    </button>
+                    
+                    <button class="category-btn" data-category="menu">
+                        <span class="category-icon">🍽️</span>
+                        <span class="category-text">Menú</span>
+                    </button>
+                    
+                    <button class="category-btn" data-category="support">
+                        <span class="category-icon">🌸</span>
+                        <span class="category-text">Soporte</span>
+                    </button>
+                    
+                    <button class="category-btn" data-category="earnings">
+                        <span class="category-icon">💰</span>
+                        <span class="category-text">Ganancia</span>
+                    </button>
+                </div>
+            </div>
+            
+            <button class="ecokit-btn">Pide tu EcoKit Vita</button>
+        </main>
+    </div>
+
+    <!-- Pantalla de EcoKit Vita -->
+    <div id="ecokitScreen" class="screen">
+        <header class="ecokit-header">
+            <h1>Pide tu EcoKit Vita</h1>
+        </header>
+
+        <main class="ecokit-content">
+            <div class="ecokit-grid">
+                <button class="ecokit-item" data-item="wira">
+                    <div class="item-icon">🍲</div>
+                    <div class="item-info">
+                        <h3>Wira</h3>
+                        <p>comidas calientes</p>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="mayu">
+                    <div class="item-icon">🥤</div>
+                    <div class="item-info">
+                        <h3>Mayu</h3>
+                        <p>liquidos</p>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="sumao">
+                    <div class="item-icon">🍪</div>
+                    <div class="item-info">
+                        <h3>Sumao</h3>
+                        <p>snacks</p>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="mullu">
+                    <div class="item-icon">🎁</div>
+                    <div class="item-info">
+                        <h3>Mullu</h3>
+                        <p>regalos</p>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="tisana">
+                    <div class="item-icon">🍵</div>
+                    <div class="item-info">
+                        <h3>Tisana Vita</h3>
+                        <p>infusión</p>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="minisnack">
+                    <div class="item-icon">🥜</div>
+                    <div class="item-info">
+                        <h3>Mini snack</h3>
+                    </div>
+                </button>
+                
+                <button class="ecokit-item" data-item="total">
+                    <div class="item-icon">📦</div>
+                    <div class="item-info">
+                        <h3>Vita total</h3>
+                        <p>el envío completo</p>
+                    </div>
+                </button>
+            </div>
+            
+            <button class="order-btn">Haz tu pedido</button>
+        </main>
+    </div>
+
+    <!-- Pantalla de Formulario de Solicitud -->
+    <div id="requestFormScreen" class="screen">
+        <header class="form-header">
+            <button class="back-btn" id="backFromRequest">←</button>
+            <h1>Formulario de solicitud</h1>
+        </header>
+
+        <main class="form-content">
+            <div class="form-section">
+                <h2>CANTIDAD DESEADA POR TIPO:</h2>
+                <div class="quantity-inputs">
+                    <div class="input-group">
+                        <label>Wira</label>
+                        <input type="number" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Sumac</label>
+                        <input type="number" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Mayu</label>
+                        <input type="number" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Mullu</label>
+                        <input type="number" placeholder="0" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>FRECUENCIA DEL PEDIDO:</h2>
+                <div class="frequency-options">
+                    <button class="frequency-btn" data-frequency="unica">Única vez</button>
+                    <button class="frequency-btn" data-frequency="semanal">Semanal</button>
+                    <button class="frequency-btn" data-frequency="mensual">Mensual</button>
+                </div>
+            </div>
+
+            <button class="submit-btn">Ok</button>
+        </main>
+    </div>
+
+    <!-- Pantalla de Seguimiento de Entregas -->
+    <div id="deliveryTrackingScreen" class="screen">
+        <header class="delivery-header">
+            <h1>En camino</h1>
+        </header>
+
+        <main class="delivery-content">
+            <div class="delivery-map">
+                <h2>Mapa de entregas</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">🗺️ Mapa de entregas</div>
+                    <div class="delivery-vehicles">
+                        <div class="vehicle-marker">🚚</div>
+                        <div class="vehicle-marker">🚚</div>
+                        <div class="vehicle-marker">🚚</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="delivery-times">
+                <h2>Menos de 30 min</h2>
+                <div class="time-list">
+                    <div class="time-item">Llega en 15 min</div>
+                    <div class="time-item">Llega en 27 min</div>
+                    <div class="time-item">Llega en 20 min</div>
+                    <div class="time-item">Llega en 10 min</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== PANTALLAS DE USUARIOS PREMIUM ===== -->
+    
+    <!-- Pantalla Principal Premium -->
+    <div id="premiumHomeScreen" class="screen">
+        <header class="premium-header">
+            <h1>SISA te ayuda</h1>
+        </header>
+
+        <main class="premium-content">
+            <div class="sisa-welcome">
+                <div class="sisa-avatar">🌸</div>
+                <div class="sisa-message">
+                    <p>¡Hola! Soy Sisa, tu guía saludable en Vita, aquí la comida se adapta a ti ¿Cómo quieres empezar hoy?</p>
+                </div>
+            </div>
+
+            <div class="premium-actions">
+                <button class="premium-btn" data-action="recommendation">Recomendación</button>
+                <button class="premium-btn" data-action="search">Buscar</button>
+                <button class="premium-btn" data-action="order-time">Tiempo de tu pedido</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pantalla de Plan Premium -->
+    <div id="premiumPlanScreen" class="screen">
+        <header class="plan-header">
+            <button class="back-btn" id="backFromPlan">←</button>
+            <h1>Plan Premium</h1>
+        </header>
+
+        <main class="plan-content">
+            <div class="plan-benefits">
+                <h2>Beneficios exclusivos:</h2>
+                
+                <div class="benefit-item">
+                    <h3>1. Seguimiento de salud digestiva</h3>
+                    <p>Gráficos y alertas para evaluar si los alimentos que consumes ayudan o afectan tu bienestar.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3>2. Nutricionista virtual 24/7 (IA)</h3>
+                    <p>Sisa, tu coach de salud, responde dudas, sugiere platillos y adapta tu menú diario.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3>3. Acceso a platillos premium y exclusivos</h3>
+                    <p>Solo visibles para usuarios Premium (preparaciones más especializadas y cuidadas).</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3>4. Descuentos exclusivos en aliados</h3>
+                    <p>Cafeterías saludables, restaurantes boutique y productos digestivos (infusiones, yogures bio, etc.)</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3>5. Avatares exclusivos</h3>
+                </div>
+            </div>
+
+            <div class="plan-pricing">
+                <h2>S/29.50 al mes</h2>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pantalla de Pago Premium -->
+    <div id="premiumPaymentScreen" class="screen">
+        <header class="payment-header">
+            <button class="back-btn" id="backFromPayment">←</button>
+            <h1>¡Estás a un paso del Plan PREMIUM!</h1>
+        </header>
+
+        <main class="payment-content">
+            <div class="payment-info">
+                <p>Ingresa tu correo electrónico y te enviaremos un enlace para que puedas crear una nueva contraseña.</p>
+            </div>
+
+            <div class="payment-form">
+                <h2>Detalles del pago</h2>
+                
+                <div class="input-group">
+                    <label>TARJETA DE CRÉDITO O DÉBITO</label>
+                    <input type="text" placeholder="Numero de tarjeta">
+                </div>
+                
+                <div class="input-group">
+                    <label>NOMBRE EN LA TARJETA</label>
+                    <input type="text" placeholder="...">
+                </div>
+                
+                <div class="input-group">
+                    <label>CARGO</label>
+                    <input type="text" value="S/29.50 al mes" readonly>
+                </div>
+            </div>
+
+            <div class="payment-options">
+                <h3>Otras formas de ingreso</h3>
+                <div class="payment-methods">
+                    <button class="payment-method">G</button>
+                    <button class="payment-method">🍎</button>
+                    <button class="payment-method">📱</button>
+                </div>
+            </div>
+
+            <div class="terms-checkbox">
+                <input type="checkbox" id="acceptPaymentTerms">
+                <label for="acceptPaymentTerms">Aceptas los términos y condiciones</label>
+            </div>
+
+            <button class="upgrade-btn">Mejora</button>
+        </main>
+    </div>
+
+    <!-- Pantalla de Recuperación de Contraseña -->
+    <div id="passwordRecoveryScreen" class="screen">
+        <header class="recovery-header">
+            <button class="back-btn" id="backFromRecovery">←</button>
+            <button class="close-btn">✕</button>
+        </header>
+
+        <main class="recovery-content">
+            <div class="recovery-icon">🔒</div>
+            
+            <div class="recovery-title">
+                <h1>Hola!</h1>
+                <h2>Recupera tu contraseña!!!</h2>
+            </div>
+
+            <div class="recovery-form">
+                <div class="input-group">
+                    <label>Nueva contraseña</label>
+                    <input type="password" placeholder="Nueva contraseña">
+                </div>
+                
+                <div class="input-group">
+                    <label>Confirma contraseña</label>
+                    <input type="password" placeholder="Confirma contraseña">
+                </div>
+            </div>
+
+            <div class="remember-checkbox">
+                <input type="checkbox" id="rememberPassword">
+                <label for="rememberPassword">Recordar</label>
+            </div>
+
+            <button class="continue-btn">Seguir</button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
